@@ -15,10 +15,9 @@ import {
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 import * as THREE from 'three';
 
-// replace with your own imports
-import cardGLB from '@/assets/card.glb';
-import lanyard from '@/assets/lanyard.png';
-import portraitImage from '@/assets/portrait.png';
+const cardGLB = '/images/card.glb';
+const lanyard = '/images/lanyard.png';
+const portraitImage = '/images/portrait.png';
 
 import './Lanyard.css';
 

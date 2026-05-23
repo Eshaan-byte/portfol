@@ -1,5 +1,7 @@
+"use client";
+
 import { motion, useInView, useAnimationControls } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const technologies = [
   { name: "Python", icon: "🐍" },
@@ -27,14 +29,22 @@ const MarqueeRow = ({ reverse = false }: { reverse?: boolean }) => {
     controls.stop();
   };
 
-  const handleMouseLeave = () => {
-    setPaused(false);
-    setHoveredIdx(null);
+  const startAnimation = () => {
     controls.start({
       x: reverse ? ["0%", "-50%"] : ["-50%", "0%"],
       transition: { x: { repeat: Infinity, repeatType: "loop", duration: 30, ease: "linear" } },
     });
   };
+
+  const handleMouseLeave = () => {
+    setPaused(false);
+    setHoveredIdx(null);
+    startAnimation();
+  };
+
+  useEffect(() => {
+    startAnimation();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div
@@ -46,24 +56,6 @@ const MarqueeRow = ({ reverse = false }: { reverse?: boolean }) => {
         className="flex shrink-0 gap-6 py-4"
         animate={controls}
         initial={{ x: reverse ? "0%" : "-50%" }}
-        onAnimationComplete={() => {
-          if (!paused) {
-            controls.start({
-              x: reverse ? ["0%", "-50%"] : ["-50%", "0%"],
-              transition: { x: { repeat: Infinity, repeatType: "loop", duration: 30, ease: "linear" } },
-            });
-          }
-        }}
-        // auto-start
-        onUpdate={() => {}}
-        ref={(el) => {
-          if (el && !paused) {
-            controls.start({
-              x: reverse ? ["0%", "-50%"] : ["-50%", "0%"],
-              transition: { x: { repeat: Infinity, repeatType: "loop", duration: 30, ease: "linear" } },
-            });
-          }
-        }}
       >
         {items.map((tech, i) => {
           const isHovered = hoveredIdx === i;

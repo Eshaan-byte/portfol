@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useInView } from "framer-motion";
 import {
   ArrowUpRight,
@@ -10,9 +12,10 @@ import {
   Settings,
 } from "lucide-react";
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
+import Image from "next/image";
 import { blogPosts } from "@/data/blogPosts";
-import portrait from "@/assets/portrait.png";
+const portrait = "/images/portrait.png";
 
 const MotionLink = motion(Link);
 const featuredPosts = blogPosts.slice(0, 3);
@@ -35,11 +38,12 @@ const BlogSection = () => {
           >
             <div className="flex items-center gap-3">
               <div className="h-14 w-14 overflow-hidden rounded-full border border-white/60 bg-white/60 shadow-sm backdrop-blur-xl">
-                <img
+                <Image
                   src={portrait}
                   alt="Shubham Pandey"
+                  width={56}
+                  height={56}
                   className="h-full w-full object-cover"
-                  loading="lazy"
                 />
               </div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-4 py-2 text-sm text-foreground shadow-sm backdrop-blur-xl">
@@ -154,7 +158,7 @@ const BlogSection = () => {
               </div>
 
               <MotionLink
-                to={`/blogs/${featuredPost.slug}`}
+                href={`/blogs/${featuredPost.slug}`}
                 className="group grid overflow-hidden rounded-3xl border border-white/70 bg-white/55 p-4 shadow-[0_20px_90px_hsl(var(--neon)/0.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent md:grid-cols-[1.05fr_0.95fr] md:p-5"
               >
                 <div className="flex min-h-[260px] flex-col justify-between p-2 md:min-h-[285px] md:p-3">
@@ -179,18 +183,18 @@ const BlogSection = () => {
 
                   <div className="mt-6 flex items-center gap-3">
                     <div className="h-9 w-9 overflow-hidden rounded-full bg-white/60 backdrop-blur-xl">
-                      <img src={portrait} alt="" className="h-full w-full object-cover" />
+                      <Image src={portrait} alt="" width={36} height={36} className="h-full w-full object-cover" />
                     </div>
                     <span className="text-sm text-foreground">Shubham Pandey</span>
                   </div>
                 </div>
 
                 <div className="relative min-h-[220px] overflow-hidden rounded-2xl bg-white/50 md:min-h-full">
-                  <img
+                  <Image
                     src={featuredPost.image}
                     alt={featuredPost.title}
+                    fill
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                   <div className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/80 text-foreground shadow-sm backdrop-blur-xl transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
@@ -207,7 +211,7 @@ const BlogSection = () => {
                   Latest articles
                 </div>
                 <Link
-                  to="/blogs"
+                  href="/blogs"
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   View all articles
@@ -219,18 +223,18 @@ const BlogSection = () => {
                 {latestPosts.map((post, i) => (
                   <MotionLink
                     key={post.title}
-                    to={`/blogs/${post.slug}`}
+                    href={`/blogs/${post.slug}`}
                     initial={{ opacity: 0, y: 30 }}
                     animate={inView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.55, delay: 0.18 + 0.1 * i }}
                     className="group flex min-h-[340px] flex-col rounded-2xl border border-white/70 bg-white/55 p-3 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_60px_hsl(var(--neon)/0.12)]"
                   >
                     <div className="relative h-36 overflow-hidden rounded-xl bg-white/50">
-                      <img
+                      <Image
                         src={post.image}
                         alt={post.title}
+                        fill
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
                       />
                       <div className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-foreground shadow-sm backdrop-blur-xl transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
                         <ArrowUpRight size={18} />

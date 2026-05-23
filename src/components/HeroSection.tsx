@@ -1,11 +1,15 @@
+"use client";
+
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import portrait from "@/assets/portrait-hero.png";
+import Image from "next/image";
 import CursorReveal from "@/components/CursorReveal";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+
+const portrait = "/images/portrait-hero.png";
+const project1 = "/images/project-1.jpg";
+const project2 = "/images/project-2.jpg";
+const project3 = "/images/project-3.jpg";
+const project4 = "/images/project-4.jpg";
 
 const logos = ["React.js", "Node.js", "MongoDB", "Express.js", "JavaScript"];
 const titles = ["Web Developer", "Software Engineer", "Tech Enthusiast", "Code Tinkerer"];
@@ -215,9 +219,9 @@ const HeroSection = ({ loaderDone = false }: { loaderDone?: boolean }) => {
                     key={p.alt}
                     whileHover={{ scale: 1.03 }}
                     transition={{ type: "spring", stiffness: 300 }}
-                    className={`${p.className} overflow-hidden rounded-2xl border border-white/60 bg-white/55 shadow-lg backdrop-blur-xl cursor-pointer`}
+                    className={`${p.className} relative overflow-hidden rounded-2xl border border-white/60 bg-white/55 shadow-lg backdrop-blur-xl cursor-pointer`}
                   >
-                    <img src={p.src} alt={p.alt} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                    <Image src={p.src} alt={p.alt} fill className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
                   </motion.div>
                 ))}
               </motion.div>

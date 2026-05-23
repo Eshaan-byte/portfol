@@ -1,9 +1,12 @@
+"use client";
+
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+import Image from "next/image";
+const project1 = "/images/project-1.jpg";
+const project2 = "/images/project-2.jpg";
+const project3 = "/images/project-3.jpg";
+const project4 = "/images/project-4.jpg";
 
 const projects = [
   { img: project1, title: "AI Mock Interview Platform", category: "Full-Stack MERN", tags: ["React.js", "Node.js"] },
@@ -40,12 +43,12 @@ const WorkSection = () => {
               transition={{ duration: 0.6, delay: 0.15 * i }}
               className="group cursor-pointer"
             >
-              <div className="overflow-hidden rounded-2xl border border-white/60 bg-white/55 shadow-[0_18px_70px_hsl(var(--neon)/0.08)] backdrop-blur-xl">
-                <img
+              <div className="relative overflow-hidden rounded-2xl border border-white/60 bg-white/55 shadow-[0_18px_70px_hsl(var(--neon)/0.08)] backdrop-blur-xl aspect-[4/3]">
+                <Image
                   src={project.img}
                   alt={project.title}
-                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  fill
+                  className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="mt-4 flex items-start justify-between">

@@ -1,24 +1,49 @@
-import { motion } from "framer-motion";
+import type { Metadata } from "next";
 import { ArrowLeft, CalendarDays, Clock3 } from "lucide-react";
-import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getBlogPostBySlug } from "@/data/blogPosts";
-import NotFound from "@/pages/NotFound";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { blogPosts, getBlogPostBySlug } from "@/data/blogPosts";
+import FadeIn from "@/components/FadeIn";
+import ScrollToTop from "@/components/ScrollToTop";
 
-const BlogPost = () => {
-  const { slug } = useParams();
-  const post = getBlogPostBySlug(slug);
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [slug]);
+export function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Metadata {
+  const post = getBlogPostBySlug(params.slug);
+  if (!post) return { title: "Not Found" };
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: `${post.title} — Shubham Pandey`,
+      description: post.excerpt,
+      type: "article",
+      images: [{ url: post.image }],
+    },
+  };
+}
+
+export default function BlogPostPage({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  const post = getBlogPostBySlug(params.slug);
 
   if (!post) {
-    return <NotFound />;
+    notFound();
   }
 
   return (
     <main className="page-shell min-h-screen">
+      <ScrollToTop />
       <div className="global-ambient-bg" aria-hidden="true">
         <div className="ambient-blob ambient-blob-hero" />
         <div className="ambient-blob ambient-blob-tech" />
@@ -26,19 +51,14 @@ const BlogPost = () => {
       </div>
       <article className="container relative z-10 mx-auto px-6 py-10 md:py-14">
         <Link
-          to="/blogs"
+          href="/blogs"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft size={16} />
           All blogs
         </Link>
 
-        <motion.header
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mt-16 max-w-3xl"
-        >
+        <FadeIn as="header" className="mx-auto mt-16 max-w-3xl">
           <div className="mb-5 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
             <span className="rounded-full border border-border px-3 py-1 text-foreground">
               {post.category}
@@ -59,14 +79,9 @@ const BlogPost = () => {
           <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
             {post.intro}
           </p>
-        </motion.header>
+        </FadeIn>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mx-auto mt-14 max-w-3xl"
-        >
+        <FadeIn className="mx-auto mt-14 max-w-3xl" delay={0.15}>
           <div className="space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading}>
@@ -96,10 +111,8 @@ const BlogPost = () => {
               ))}
             </ul>
           </aside>
-        </motion.div>
+        </FadeIn>
       </article>
     </main>
   );
-};
-
-export default BlogPost;
+}

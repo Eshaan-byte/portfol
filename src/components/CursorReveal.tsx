@@ -1,3 +1,7 @@
+"use client";
+
+import Image from "next/image";
+
 interface CursorRevealProps {
   portrait: string;
   className?: string;
@@ -7,7 +11,7 @@ interface CursorRevealProps {
 const CursorReveal = ({ portrait, className = "", imgClassName = "" }: CursorRevealProps) => {
   return (
     <div className={`relative ${className}`}>
-      <img src={portrait} className={`w-full ${imgClassName}`} alt="" />
+      <Image src={portrait} width={600} height={600} className={`w-full ${imgClassName}`} alt="" />
     </div>
   );
 };

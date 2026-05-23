@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
@@ -18,7 +20,7 @@ import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import useAmbientMusic from "@/hooks/useAmbientMusic";
 
-const Index = () => {
+export default function HomeContent() {
   const [loading, setLoading] = useState(true);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const { start: startMusic, pause: pauseMusic } = useAmbientMusic();
@@ -40,7 +42,9 @@ const Index = () => {
   return (
     <>
       <AnimatePresence>
-        {loading && <Loader onComplete={handleLoaderComplete} onEnter={handleEnter} />}
+        {loading && (
+          <Loader onComplete={handleLoaderComplete} onEnter={handleEnter} />
+        )}
       </AnimatePresence>
       <motion.div
         className="page-shell min-h-screen"
@@ -56,7 +60,10 @@ const Index = () => {
           <div className="ambient-blob ambient-blob-footer" />
         </div>
         <div className="relative z-10">
-          <Navbar musicPlaying={musicPlaying} onToggleMusic={handleToggleMusic} />
+          <Navbar
+            musicPlaying={musicPlaying}
+            onToggleMusic={handleToggleMusic}
+          />
           <HeroSection loaderDone={!loading} />
           <ProfileSection />
           <ServicesSection />
@@ -75,6 +82,4 @@ const Index = () => {
       </motion.div>
     </>
   );
-};
-
-export default Index;
+}

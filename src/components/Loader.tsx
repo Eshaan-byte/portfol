@@ -1,11 +1,13 @@
+"use client";
+
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import Spiral from "@/components/Spiral";
-import portrait from "@/assets/portrait-hero.png";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+const portrait = "/images/portrait-hero.png";
+const project1 = "/images/project-1.jpg";
+const project2 = "/images/project-2.jpg";
+const project3 = "/images/project-3.jpg";
+const project4 = "/images/project-4.jpg";
 
 const preloadImages = [portrait, project1, project2, project3, project4];
 
@@ -70,13 +72,13 @@ const Loader = ({ onComplete, onEnter }: LoaderProps) => {
           onClick={handleEnter}
           exit={{
             clipPath: "circle(0% at 50% 50%)",
-            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
           }}
           animate={
             phase === "revealing"
               ? {
                   clipPath: "circle(0% at 50% 50%)",
-                  transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
+                  transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0.1 },
                 }
               : {}
           }
@@ -105,14 +107,14 @@ const Loader = ({ onComplete, onEnter }: LoaderProps) => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
             className="relative z-10 flex flex-col items-center gap-6"
           >
             <div className="overflow-hidden">
               <motion.h2
                 initial={{ y: "100%" }}
                 animate={{ y: "0%" }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0.2 }}
                 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight"
               >
                 Shubham Pandey
@@ -123,7 +125,7 @@ const Loader = ({ onComplete, onEnter }: LoaderProps) => {
               <motion.p
                 initial={{ y: "100%" }}
                 animate={{ y: "0%" }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0.4 }}
                 className="text-sm text-muted-foreground font-serif-display italic"
               >
                 Portfolio

@@ -1,7 +1,7 @@
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+const project1 = "/images/project-1.jpg";
+const project2 = "/images/project-2.jpg";
+const project3 = "/images/project-3.jpg";
+const project4 = "/images/project-4.jpg";
 
 export type BlogPost = {
   slug: string;

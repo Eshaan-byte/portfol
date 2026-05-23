@@ -1,6 +1,9 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import portraitHero from "@/assets/portrait-hero.png";
+import Image from "next/image";
+const portraitHero = "/images/portrait-hero.png";
 import {
   ArrowUpRight,
   Code2,
@@ -92,9 +95,11 @@ const ProfileSection = () => {
               </div>
 
               <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center">
-                <img
+                <Image
                   src={portraitHero}
                   alt="Shubham Pandey"
+                  width={406}
+                  height={450}
                   className="h-[450px] w-[116%] max-w-none translate-x-5 object-contain object-bottom drop-shadow-[0_26px_55px_rgba(0,0,0,0.42)]"
                 />
               </div>
